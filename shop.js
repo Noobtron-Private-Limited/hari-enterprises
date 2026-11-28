@@ -1,5 +1,17 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ICO={bag:'<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>'};
+const icon=n=>'<i data-icon="'+n+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">'+(ICO[n]||ICO.bag)+'</svg></i>';
+const fmt=n=>'\u20B9'+Number(n).toLocaleString('en-IN');
+const PROD=[];BRANDS.forEach(b=>b.items.forEach(p=>PROD.push(Object.assign({brand:b.name,slug:b.slug,name:p.n},p))));
+const pImg=p=>({src:p.thumb,bg:'#fff'});
+const priceOf=p=>PRICES[p.id]||null;
+function buybox(p){const pr=priceOf(p);if(!pr)return'<a class="btn btn-dark" href="enquiry.html?brand='+encodeURIComponent(p.brand)+'&product='+encodeURIComponent(p.name)+'">Enquire for price</a>';const off=Math.round((1-pr.price/pr.mrp)*100);
+  return `<div class="buybox"><div class="bb-price"><b>${fmt(pr.price)}</b><s>${fmt(pr.mrp)}</s><em>${off}% off</em></div>
+   <div class="bb-row"><div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><span class="bq" aria-live="polite">1</span><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+   <button type="button" class="btn btn-buy" data-buynow="${p.id}">Buy now</button><button type="button" class="btn btn-cart" data-add="${p.id}">Add to cart</button></div>
+   <div class="bb-pay"><span>Pay with</span><i>GPay</i><i>PhonePe</i><i>UPI</i><i>Cards</i><i>Cash on delivery</i></div></div>`}
 /* ==========================================================
-   SHOP — cart, customer particulars and payment options.
+   HE BEST & TRUST SHOP — cart, customer particulars and payment options.
    FRONT-END ONLY: no payment is processed here. To go live:
      1. set PAY.upiId        -> GPay / PhonePe / UPI buttons open the app with the amount filled in
      2. set PAY.gatewayUrl   -> Card payments open your gateway page (Razorpay / PayU / Cashfree payment link)
@@ -9,20 +21,20 @@
    Prices live in PRICES (script.js).
    ========================================================== */
 const PAY={
-  demo:true, upiId:'', payee:'HE Avatar', orderEndpoint:'', gatewayUrl:'',
+  demo:true, upiId:'', payee:'HE Best & Trust', orderEndpoint:'', gatewayUrl:'',
   freeShipOver:499, shipFee:49,
-  coupons:{AVATAR10:{type:'pct',v:10,label:'10% off'},WELCOME50:{type:'flat',v:50,label:'\u20B950 off'}} /* sample codes */
+  coupons:{HE10:{type:'pct',v:10,label:'10% off'},WELCOME50:{type:'flat',v:50,label:'\u20B950 off'}} /* sample codes */
 };
 const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 (function(){
-  let cart={};try{cart=JSON.parse(localStorage.getItem('avatarCart')||'{}')||{}}catch(e){}
-  Object.keys(cart).forEach(id=>{if(!HOUSEHOLD.some(p=>p.id===id)||!(cart[id]>0))delete cart[id]});
+  let cart={};try{cart=JSON.parse(localStorage.getItem('heCart')||'{}')||{}}catch(e){}
+  Object.keys(cart).forEach(id=>{if(!PROD.some(p=>p.id===id)||!(cart[id]>0))delete cart[id]});
   const st={step:1,cust:{},pay:'gpay',upi:'',coupon:'',couponErr:'',err:{},done:null,busy:false};
-  const save=()=>{try{localStorage.setItem('avatarCart',JSON.stringify(cart))}catch(e){}};
+  const save=()=>{try{localStorage.setItem('heCart',JSON.stringify(cart))}catch(e){}};
   const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
-  const prod=id=>HOUSEHOLD.find(p=>p.id===id);
+  const prod=id=>PROD.find(p=>p.id===id);
 
   function calc(){
     let sub=0,mrp=0;Object.entries(cart).forEach(([id,q])=>{const pr=PRICES[id];if(pr){sub+=pr.price*q;mrp+=pr.mrp*q}});
@@ -32,9 +44,9 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
   }
 
   /* ---------- header cart button ---------- */
-  const bar=$('.header .bar');
+  const bar=$('header .bar');
   if(bar){const b=document.createElement('button');b.type='button';b.className='cart-btn';b.id='cartBtn';b.setAttribute('aria-label','Open cart');
-    b.innerHTML=icon('bag')+'<b id="cartCount">0</b>';const cta=$('.cta',bar);bar.insertBefore(b,cta||$('#burger',bar));b.addEventListener('click',()=>open(1))}
+    b.innerHTML=icon('bag')+'<b id="cartCount">0</b>';bar.insertBefore(b,$('#mb',bar));b.addEventListener('click',()=>open(1))}
   const paintCount=()=>{const n=count(),el=$('#cartCount');if(el){el.textContent=n;el.classList.toggle('on',n>0)}};
 
   /* ---------- panel shell ---------- */
@@ -71,7 +83,7 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
   const F=(id,label,o={})=>`<div class="fld${st.err[id]?' bad':''}${o.full?' full':''}"><label for="c_${id}">${label}${o.opt?'':'*'}</label>${o.sel?`<select id="c_${id}" data-c="${id}"><option value="">Select</option>${STATES.map(s=>`<option${st.cust[id]===s?' selected':''}>${s}</option>`).join('')}</select>`:`<input id="c_${id}" data-c="${id}" value="${esc(st.cust[id]||'')}" ${o.type?`type="${o.type}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.max?`maxlength="${o.max}"`:''} ${o.ac?`autocomplete="${o.ac}"`:''}>`}<span class="e">${st.err[id]||''}</span></div>`;
   function r2(){
     $('#shopTitle').textContent='Your details';
-    body.innerHTML=`<p class="shop-sub">Delivery particulars</p><form class="cform" id="cform" novalidate>${F('name','Full name',{ac:'name'})}${F('phone','Mobile number',{type:'tel',mode:'numeric',max:10,ac:'tel-national'})}${F('email','Email',{type:'email',ac:'email',full:1})}${F('addr','Address (house, street, area)',{full:1,ac:'street-address'})}${F('landmark','Landmark',{opt:1,full:1})}${F('city','City',{ac:'address-level2'})}${F('pin','PIN code',{mode:'numeric',max:6,ac:'postal-code'})}${F('state','State',{sel:1,full:1})}${F('note','Order note (optional)',{opt:1,full:1})}</form>`;
+    body.innerHTML=`<p class="shop-sub">Delivery particulars</p><form class="cform" id="shopForm" novalidate>${F('name','Full name',{ac:'name'})}${F('phone','Mobile number',{type:'tel',mode:'numeric',max:10,ac:'tel-national'})}${F('email','Email',{type:'email',ac:'email',full:1})}${F('addr','Address (house, street, area)',{full:1,ac:'street-address'})}${F('landmark','Landmark',{opt:1,full:1})}${F('city','City',{ac:'address-level2'})}${F('pin','PIN code',{mode:'numeric',max:6,ac:'postal-code'})}${F('state','State',{sel:1,full:1})}${F('note','Order note (optional)',{opt:1,full:1})}</form>`;
     foot.innerHTML='<button type="button" class="btn btn-ghost-d" data-go="1">\u2190 Cart</button><button type="button" class="btn btn-buy" data-go="3">Continue to payment \u2192</button>';
   }
   function validate(){
@@ -97,13 +109,13 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
     foot.innerHTML=`<button type="button" class="btn btn-ghost-d" data-go="2">\u2190 Details</button><button type="button" class="btn btn-buy" id="placeBtn"${st.busy?' disabled':''}>${st.pay==='cod'?'Place order':'Pay '+fmt(t.total)} \u2192</button>`;
   }
 
-  function orderText(o){return ['HE AVATAR ORDER '+o.id,'--------------------------',...o.items.map(i=>`${i.qty} x ${i.name} = ${fmt(i.line)}`),'',`Subtotal: ${fmt(o.t.sub)}`,o.t.disc?`Discount: -${fmt(o.t.disc)}`:null,`Delivery: ${o.t.ship?fmt(o.t.ship):'FREE'}`,`TOTAL: ${fmt(o.t.total)}`,'',`Payment: ${o.methodLabel} (${o.status})`,'',`Name: ${o.cust.name}`,`Phone: ${o.cust.phone}`,`Email: ${o.cust.email}`,`Address: ${o.cust.addr}${o.cust.landmark?', '+o.cust.landmark:''}, ${o.cust.city}, ${o.cust.state} - ${o.cust.pin}`,o.cust.note?'Note: '+o.cust.note:null].filter(x=>x!==null).join('\n')}
+  function orderText(o){return ['HE BEST & TRUST ORDER '+o.id,'--------------------------',...o.items.map(i=>`${i.qty} x ${i.name} = ${fmt(i.line)}`),'',`Subtotal: ${fmt(o.t.sub)}`,o.t.disc?`Discount: -${fmt(o.t.disc)}`:null,`Delivery: ${o.t.ship?fmt(o.t.ship):'FREE'}`,`TOTAL: ${fmt(o.t.total)}`,'',`Payment: ${o.methodLabel} (${o.status})`,'',`Name: ${o.cust.name}`,`Phone: ${o.cust.phone}`,`Email: ${o.cust.email}`,`Address: ${o.cust.addr}${o.cust.landmark?', '+o.cust.landmark:''}, ${o.cust.city}, ${o.cust.state} - ${o.cust.pin}`,o.cust.note?'Note: '+o.cust.note:null].filter(x=>x!==null).join('\n')}
 
   async function place(){
     if(st.busy)return;
     if(st.pay==='upi'&&st.upi&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(st.upi.trim())){st.err={upi:'Enter a valid UPI ID, e.g. name@bank'};return r3()}
     st.err={};st.busy=true;r3();
-    const t=calc(),id='AV'+Date.now().toString(36).toUpperCase();
+    const t=calc(),id='HE'+Date.now().toString(36).toUpperCase();
     const items=Object.entries(cart).map(([pid,qty])=>({id:pid,name:prod(pid).name,qty,line:PRICES[pid].price*qty}));
     const method=METHODS.find(m=>m[0]===st.pay),upiLive=['gpay','phonepe','upi'].includes(st.pay)&&PAY.upiId,cardLive=st.pay==='card'&&PAY.gatewayUrl;
     const status=st.pay==='cod'?'pay on delivery':((upiLive||cardLive)?'awaiting payment':'payment pending');
@@ -142,8 +154,8 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
   document.addEventListener('click',e=>{
     const t=e.target;let el;
     if(el=t.closest('[data-buy]')){e.preventDefault();e.stopPropagation();add(el.dataset.buy);open(2);return}
-    if(el=t.closest('[data-buynow]')){const q=+($('.bq',el.closest('.buybox'))||{}).textContent||1;add(el.dataset.buynow,q);open(2);return}
-    if(el=t.closest('[data-add]')){const q=+($('.bq',el.closest('.buybox'))||{}).textContent||1;add(el.dataset.add,q);toast('Added to cart \u2014 '+prod(el.dataset.add).name);return}
+    if(el=t.closest('[data-buynow]')){const bb=el.closest('.buybox'),q=bb?(+($('.bq',bb)||{}).textContent||1):1;add(el.dataset.buynow,q);open(2);return}
+    if(el=t.closest('[data-add]')){const bb=el.closest('.buybox'),q=bb?(+($('.bq',bb)||{}).textContent||1):1;add(el.dataset.add,q);toast('Added to cart \u2014 '+prod(el.dataset.add).name);return}
     if(el=t.closest('.buybox [data-qty]')){const b=$('.bq',el.closest('.buybox'));b.textContent=Math.max(1,Math.min(20,(+b.textContent||1)+ +el.dataset.qty));return}
     if(!shop.contains(t))return;
     if(t.closest('[data-close]')){close();return}

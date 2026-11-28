@@ -1,82 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17251f">
-<meta name="description" content="Avatar household pest-control products.">
-<title>Home | Avatar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Home | HE Best &amp; Trust</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<div class="topstrip">HE AVATAR <span>/</span> Avatar household pest-control range</div>
-<header class="header"><div class="wrap bar">
-  <a class="logo" href="index.html" aria-label="Avatar home"><span class="logo-badge"><img src="images/logo.png" alt="HE Avatar logo" width="56" height="44"></span><span class="logo-text"><b>AVATAR</b><small>PEST CONTROL</small></span></a>
-  <ul class="nav" aria-label="Main navigation"><li><a href="index.html" class="active">Home</a></li><li class="has-drop"><a href="products.html">Our Products<span class="caret">▾</span></a><div class="drop" data-brand-links></div></li><li><a href="about.html">About Us</a></li><li><a href="enquiry.html">Enquiry</a></li><li><a href="contact.html">Contact Us</a></li></ul>
-  <a class="btn btn-leaf cta" href="enquiry.html">Get a quote ↗</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">☰</button>
-</div><nav class="mnav" id="mnav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="products.html">Our Products</a><a href="about.html">About Us</a><a href="enquiry.html">Enquiry</a><a href="contact.html">Contact Us</a></nav></header>
-<div class="rail" aria-label="Social links"><a href="#" aria-label="Facebook"><i data-icon="fb"></i></a><a href="#" aria-label="Instagram"><i data-icon="ig"></i></a><a href="#" aria-label="LinkedIn"><i data-icon="in"></i></a><a href="#" aria-label="YouTube"><i data-icon="yt"></i></a></div>
-<a class="vtab" href="enquiry.html">Enquire now</a>
-<button class="totop" id="totop" aria-label="Back to top"><i data-icon="up"></i></button>
-<main>
-<!-- SECTION 1 — SLIDERS -->
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured collections">
-  <div class="slides" id="slides"></div>
-  <button class="arrow prev" id="prev" aria-label="Previous slide">‹</button><button class="arrow next" id="next" aria-label="Next slide">›</button>
-  <div class="dots" id="dots"></div><div class="progress" id="progress"></div>
-</section>
-<!-- SECTION 2 — SLIDER ICON STRIP -->
-<section class="iconstrip" aria-label="Browse by category"><div class="row" id="iconRow"></div></section>
-<!-- CHOOSE THE RIGHT PRODUCT -->
-<section class="section" id="choose-right"><div class="wrap">
-  <div class="sec-head center reveal"><h2 class="sec-title bold-title">Choose the right product</h2><p class="lead">Use the appropriate product against <span class="hl">specific pests</span>.</p></div>
-  <div class="choose featured reveal d1" id="homeChoose"></div>
-</div></section>
-<!-- EXPLORE OUR RANGE -->
-<section class="section bg-white" id="explore-range"><div class="wrap">
-  <div class="sec-head center reveal"><h2 class="sec-title bold-title">Explore our range</h2></div>
-  <div class="choose reveal d1" id="homeRange"></div>
-  <div style="text-align:center;margin-top:30px"><a class="btn btn-dark" href="products.html">View all products ↗</a></div>
-</div></section>
-<!-- KNOW YOUR ENEMY -->
-<section class="section" id="know-enemy"><div class="wrap">
-  <div class="sec-head center reveal"><h2 class="sec-title bold-title">Know your enemy</h2><p class="lead">Learn about the pests that infest your home and the diseases they spread.</p></div>
-  <div class="xhair reveal d1" id="enemyStage"></div>
-  <div class="pest-tiles reveal" id="homePestWheel"></div>
-</div></section>
-<!-- AVATAR BLOGS -->
-<section class="section bg-white" id="blogs"><div class="wrap">
-  <div class="sec-head center reveal"><h2 class="sec-title bold-title">Avatar Blogs – Fight pests the right way</h2><p class="lead">Tips and tricks to make your home pest-free!</p></div>
-  <div class="ytabs reveal" id="blogTabs" role="tablist"></div>
-  <div class="mgrid" id="blogGrid"></div>
-  <div style="text-align:center;margin-top:30px"><button class="ybtn" id="blogMore">Load more</button></div>
-</div></section>
-<!-- AVATAR VIDEOS -->
-<section class="section" id="videos"><div class="wrap">
-  <div class="sec-head center reveal"><h2 class="sec-title bold-title">Avatar Videos – The right way</h2><p class="lead">Tips and tricks to make your home pest-free!</p></div>
-  <div class="ytabs reveal" id="vidTabs" role="tablist"></div>
-  <div class="mgrid" id="vidGrid"></div>
-</div></section>
-<div class="vmodal" id="vmodal" hidden><div class="vbox"><button class="vclose" id="vclose" aria-label="Close">×</button><div id="vframe"></div></div></div>
-</main>
-<!-- SECTION 9 — FOOTER -->
-<footer class="footer"><div class="wrap">
-  <div class="fgrid">
-    <div><a class="logo" href="index.html"><span class="logo-badge"><img src="images/logo.png" alt="HE Avatar logo" width="56" height="44"></span><span class="logo-text"><b>AVATAR</b><small>PEST CONTROL</small></span></a><p>Household pest-control range.</p>
-      <div class="soc"><a href="#" aria-label="Facebook"><i data-icon="fb"></i></a><a href="#" aria-label="Instagram"><i data-icon="ig"></i></a><a href="#" aria-label="LinkedIn"><i data-icon="in"></i></a><a href="#" aria-label="YouTube"><i data-icon="yt"></i></a></div></div>
-        <div><h5>Household</h5><ul data-house-li></ul></div>
-    <div><h5>Company</h5><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Our Products</a></li><li><a href="about.html">About Us</a></li><li><a href="enquiry.html">Enquiry</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-    <div><h5>Registered office</h5><ul><li>[Add registered office address]</li><li>[City, State, PIN]</li></ul><h5 style="margin-top:20px">Customer care</h5><ul><li>[Add phone number]</li><li>[Add email address]</li><li>[Add working hours]</li></ul></div>
-  </div>
-  <div class="fbottom"><span>© <span id="year"></span> HE Avatar. All rights reserved.</span><span>Verify product details and follow official product labels.</span></div>
-</div></footer>
-<script src="pencil.js"></script>
-<script src="script.js"></script>
-<script src="shop.js"></script>
+    <div class="strip">HE BEST &amp; TRUST &nbsp;/&nbsp; We deliver nationwide</div>
+    <header>
+        <div class="wrap bar"><a class="logo" href="index.html"><img src="images/logo.png"
+                    alt="HE Best and Trust logo"></a>
+            <nav id="nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" class=on>Home</a></li>
+                    <li class=hasdrop><a href="products.html">Our Products &#9662;</a>
+                        <div class=drop id=drop></div>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="enquiry.html">Enquiry</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="he_avatar_website/index.html">HE Avatar</a></li>
+                </ul>
+            </nav><button class="menu-btn" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+        </div>
+    </header>
+    <section class="hb" id="hb" aria-roledescription="carousel" aria-label="Featured brands and products">
+        <div class="hb-track" id="hbTrack"></div>
+        <button class="hb-nav l" id="hbPrev" aria-label="Previous banner">&#8249;</button><button class="hb-nav r"
+            id="hbNext" aria-label="Next banner">&#8250;</button>
+        <div class="hb-social" aria-label="Social links"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24">
+                    <path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />
+                </svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                </svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24">
+                    <path
+                        d="M4 9h4v11H4zM10 9h4v2c1-1.5 2.5-2.3 4-2.3 3 0 4 2 4 5V20h-4v-5.500c0-1.400-.5-2.200-1.700-2.200S14 13.200 14 14.700V20h-4z" />
+                </svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24">
+                    <rect x="2.500" y="5.500" width="19" height="13" rx="4" />
+                    <path d="M10 9.500l5 2.500-5 2.500z" />
+                </svg></a></div>
+        <a class="hb-enq" href="enquiry.html">Enquire now</a>
+        <div class="hb-dots" id="hbDots"></div>
+    </section>
+    <section class="aboutp" id="about">
+        <div class="wrap ab-grid">
+            <div class="ab-vis">
+                <div class="ab-card"><img src="images/logo.png" alt="HE Best &amp; Trust logo"></div>
+                <div class="ab-badge"><b>Thanjavur</b><span>Tamil Nadu, India</span></div>
+            </div>
+            <div><span class="eyebrow">About us &middot; Company profile</span>
+                <h2 class="title">Brands you can <span class="mark">trust</span></h2>
+                <p class="lead">HE Best &amp; Trust is the consumer-brands house of Hari Enterprises, Thanjavur &mdash;
+                    bringing genuine products for the home, office and kitchen to families, dealers and businesses
+                    across India.</p>
+                <p>We partner with respected brands in mosquito care, designer fans, computer accessories, gaming, power
+                    solutions and premium foods, and back every product with honest advice, warranty support and
+                    dependable delivery.</p>
+                <div class="ab-stats">
+                    <div><b data-count="brands">9</b><span>Brands</span></div>
+                    <div><b data-count="products">170+</b><span>Products</span></div>
+                    <div><b>Pan-India</b><span>Delivery</span></div>
+                    <div><b>100%</b><span>Genuine</span></div>
+                </div>
+                <div class="btn-row"><a class="btn btn-dark" href="about.html">Read our story</a><a class="btn btn-leaf"
+                        href="enquiry.html">Become a dealer</a></div>
+            </div>
+        </div>
+    </section>
+    <section class="alt" id="certification">
+        <div class="wrap">
+            <div class="center"><span class="eyebrow">Certification</span>
+                <h2 class="title">Quality you can <span class="mark">verify</span></h2>
+                <p class="lead">Compliance and authenticity behind every pack, box and product we deliver.</p>
+            </div>
+            <div class="cgrid4" id="certGrid"></div>
+        </div>
+    </section>
+    <section id="products">
+        <div class="wrap">
+            <div class="center"><span class="eyebrow">Our products</span>
+                <h2 class="title">Nine brands. <span class="mark">One promise.</span></h2>
+                <p class="lead">From everyday kitchen staples to premium tech &mdash; choose a brand to explore its
+                    complete range.</p>
+            </div>
+            <div class="bgrid" id="bgrid"></div>
+            <div class="avlink">
+                <div><span class="eyebrow">Household pest control</span>
+                    <h3>Looking for HE Avatar?</h3>
+                    <p>Sprays, chalk, coils, vaporizers, racquets and rat control have their own dedicated website, with
+                        product guides and how-to videos.</p>
+                </div><a class="btn btn-leaf" href="he_avatar_website/index.html">Visit the HE Avatar website
+                    &#8599;</a>
+            </div>
+        </div>
+    </section>
+    <section class="show" id="showcase">
+        <div class="wrap">
+            <div class="center"><span class="pillt">&#9733; The HE range</span>
+                <h2 class="sh-title">See it. Choose it. Trust it.</h2>
+                <p class="sh-sub">Swipe through every product, then buy online or send an enquiry.</p>
+            </div>
+            <div class="sh-chips" id="shChips"></div>
+            <div class="cf" id="cf" tabindex="0" aria-label="Product carousel"><button class="cf-nav l" id="cfPrev"
+                    aria-label="Previous product">&#8249;</button>
+                <div class="cf-stage" id="cfStage"></div><button class="cf-nav r" id="cfNext"
+                    aria-label="Next product">&#8250;</button>
+            </div>
+            <div class="cf-cap">
+                <div class="cf-info"><span class="cf-tag" id="cfTag"></span>
+                    <h3 id="cfName"></h3>
+                    <p id="cfLine"></p><small id="cfCount"></small>
+                </div>
+                <div class="cf-buy" id="cfBuy"></div>
+            </div>
+            <div class="cf-strip" id="cfStrip" aria-label="All products"></div>
+        </div>
+    </section>
+    <section id="strengths">
+        <div class="wrap">
+            <div class="center"><span class="eyebrow">Our mission &middot; values &middot; strength</span>
+                <h2 class="title">Built on <span class="mark">trust</span></h2>
+            </div>
+            <div class="mvs">
+                <article><i>01</i>
+                    <h3>Our mission</h3>
+                    <p>To make genuine, world-class products affordable and accessible to every Indian household &mdash;
+                        and to build local jobs, dealers and pride in every district we serve.</p>
+                </article>
+                <article><i>02</i>
+                    <h3>Our values</h3>
+                    <ul class="vals">
+                        <li><b>Trust</b> in every pack</li>
+                        <li><b>Quality</b> without compromise</li>
+                        <li><b>Service</b> that responds</li>
+                        <li><b>Growth</b> shared with partners</li>
+                    </ul>
+                </article>
+                <article><i>03</i>
+                    <h3>Our strength</h3>
+                    <ul class="vals">
+                        <li>9 brands under one roof</li>
+                        <li>Warranty-backed, authorised products</li>
+                        <li>Dealer &amp; bulk-order support</li>
+                        <li>Pan-India logistics</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section class="alt" id="serving">
+        <div class="wrap srv">
+            <div><span class="eyebrow">Serving across India</span>
+                <h2 class="title">From Thanjavur to <span class="mark">every state</span></h2>
+                <p class="lead">Retail customers, dealers and institutions across the country order from HE Best &amp;
+                    Trust.</p>
+                <div class="regions">
+                    <div><b>South</b><span>Home base &middot; Tamil Nadu</span></div>
+                    <div><b>North</b><span>Delhi NCR &amp; beyond</span></div>
+                    <div><b>West</b><span>Gujarat &middot; Maharashtra</span></div>
+                    <div><b>East</b><span>Bengal &middot; Odisha</span></div>
+                    <div><b>Central</b><span>MP &middot; Chhattisgarh</span></div>
+                    <div><b>North-East</b><span>Assam &amp; beyond</span></div>
+                </div>
+                <a class="btn btn-dark" href="enquiry.html">Check delivery to your city</a>
+            </div>
+            <div class="tst"><span class="eyebrow">Testimonials</span>
+                <div class="ts-track" id="tsTrack"></div>
+                <div class="ts-dots" id="tsDots"></div>
+            </div>
+        </div>
+    </section>
+    <section id="faq">
+        <div class="wrap faq">
+            <div><span class="eyebrow">FAQ</span>
+                <h2 class="title">Questions, <span class="mark">answered</span></h2>
+                <p class="lead">Can&rsquo;t find what you need? Our team is a message away.</p><a class="btn btn-leaf"
+                    href="contact.html">Contact us</a>
+            </div>
+            <div class="acc">
+                <details open>
+                    <summary>How do I place an order?</summary>
+                    <p>Open any product, choose Buy now or Add to cart, enter your delivery details and pay with UPI,
+                        card or cash on delivery. For bulk or dealer orders, send us an enquiry.</p>
+                </details>
+                <details>
+                    <summary>Are all products genuine and under warranty?</summary>
+                    <p>Yes. We supply authorised, genuine products. Warranty terms depend on the brand and are shared
+                        with your order.</p>
+                </details>
+                <details>
+                    <summary>Do you deliver across India?</summary>
+                    <p>We deliver nationwide. Delivery time depends on your PIN code and the product.</p>
+                </details>
+                <details>
+                    <summary>Can I become a dealer or distributor?</summary>
+                    <p>Absolutely &mdash; send an enquiry with your city and business details and our team will get back
+                        to you with dealer pricing.</p>
+                </details>
+                <details>
+                    <summary>Where can I buy HE Avatar pest-control products?</summary>
+                    <p>HE Avatar has its own website with the full range, how-to videos and online ordering. Use the
+                        &ldquo;HE Avatar&rdquo; link in the menu.</p>
+                </details>
+                <details>
+                    <summary>What payment methods do you accept?</summary>
+                    <p>GPay, PhonePe, other UPI apps, cards (through a secure payment page) and cash on delivery.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="wrap">
+            <div class="ft-top">
+                <div><a class="ft-logo" href="index.html"><img src="images/logo.png" alt="HE Best &amp; Trust"></a>
+                    <p>HE Best &amp; Trust &mdash; genuine brands, honest service and nationwide delivery from Hari
+                        Enterprises, Thanjavur.</p>
+                    <div class="ft-soc"><a href="#" aria-label="Facebook">f</a><a href="#"
+                            aria-label="Instagram">in</a><a href="#" aria-label="YouTube">&#9654;</a></div>
+                </div>
+                <div class="ft-nl">
+                    <h4>Stay in the loop</h4>
+                    <p>New launches and dealer offers, straight to your inbox.</p>
+                    <form class="nl"
+                        onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you!'"><input
+                            type="email" required placeholder="Your email" aria-label="Email"><button
+                            class="btn btn-leaf">Subscribe</button></form>
+                </div>
+            </div>
+            <div class="cols">
+                <div>
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="products.html">Our products</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="enquiry.html">Enquiry</a></li>
+                        <li><a href="contact.html">Contact us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Brands</h4>
+                    <ul>
+                        <li><a href="products.html#yage">Yage</a></li>
+                        <li><a href="products.html#pramie">Pramie</a></li>
+                        <li><a href="products.html#novoo">Novoo</a></li>
+                        <li><a href="products.html#tomtoc">Tomtoc</a></li>
+                        <li><a href="products.html#sharp">Sharp</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>More brands</h4>
+                    <ul>
+                        <li><a href="products.html#onikuma">Onikuma</a></li>
+                        <li><a href="products.html#onebeat">One Beat</a></li>
+                        <li><a href="products.html#ahgha">AHGHA</a></li>
+                        <li><a href="products.html#bitez">BITEz</a></li>
+                        <li><a href="he_avatar_website/index.html">HE Avatar &#8599;</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>[Add address]</p>
+                    <p>[Add email]</p>
+                    <p>[Add phone]</p>
+                </div>
+            </div>
+            <div class="copy">Copyright 2026 | HE Best &amp; Trust | All Rights Reserved</div>
+        </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="prices.js"></script>
+    <script src="shop.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
